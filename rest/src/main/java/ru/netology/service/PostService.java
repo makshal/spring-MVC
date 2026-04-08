@@ -21,7 +21,7 @@ public class PostService {
     }
 
     public Post getById(long id) {
-        return repository.getById(id).orElseThrow(NotFoundException::new);
+        return repository.getById(id).orElseThrow(() -> new NotFoundException("Пост " + id + " не найден"));
     }
 
     public Post save(Post post) {
@@ -29,6 +29,9 @@ public class PostService {
     }
 
     public void removeById(long id) {
+        if (repository.getById(id).isEmpty()) {
+            throw new NotFoundException("Пост " + id + " не существует, чтобы его удалить");
+        }
         repository.removeById(id);
     }
 }
